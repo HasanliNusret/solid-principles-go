@@ -2,7 +2,6 @@ package main
 
 import "fmt"
 
-
 type Shape interface{
 	GetArea() int
 }
@@ -22,18 +21,14 @@ func(r *Rectangle)GetArea()int{
 
 func (r *Rectangle)SetHeight(height int){
 	/*
-	
 	Validiation Operations
-	
 	*/
 	r.height=height
 	
 }
 func (r *Rectangle)SetWidth(width int){
 	/*
-	
 	Validiation Operations
-	
 	*/
 	r.width=width
 	
@@ -53,9 +48,7 @@ func(s *Square)GetArea()int{return s.width*s.width}
 
 func(s *Square)SetWidth(width int){
 	/*
-	
 	Validiation Operations
-	
 	*/
 	s.width=width
 }
@@ -66,8 +59,6 @@ func PrintArea(s Shape){
 
 
 func main(){
-
-
 	var rect Shape = NewRectangle(5,10)
 	var sqr Shape = NewSquare(10)
 	PrintArea(rect)
