@@ -1,66 +1,37 @@
 package main
 
-import (
-	"errors"
-	"fmt"
-)
-
-type Storage interface {
-	Save(key, value string) error
-	Load(key string) (string, error)
+import "fmt"
+type Resizable interface {
+	SetWidth(width int)
+	SetHeight(height int)
+	GetArea() int
 }
 
-type MemoryStorage struct {
-	data map[string]string
+type Rectangle struct {
+	width, height int
 }
 
-func (m *MemoryStorage) Save(key, value string) error {
-	m.data[key] = value
-	return nil
+func (r *Rectangle) SetWidth(width int)   { r.width = width }
+func (r *Rectangle) SetHeight(height int) { r.height = height }
+func (r *Rectangle) GetArea() int         { return r.width * r.height }
+
+type Square struct {
+	Rectangle
 }
 
-func (m *MemoryStorage) Load(key string) (string, error) {
-	value, ok := m.data[key]
-	if !ok {
-		return "", errors.New("not found")
-	}
-	return value, nil
+func (s *Square) SetWidth(width int) {
+	s.width = width
+	s.height = width // hündürlüyü eninə bərabər edir
 }
 
-type ArchiveStorage struct {
-	data map[string]string
+func (s *Square) SetHeight(height int) {
+	s.width = height
+	s.height = height
 }
 
-func (a *ArchiveStorage) Save(key, value string) error {
-	return nil
-}
-
-func (a *ArchiveStorage) Load(key string) (string, error) {
-	value, ok := a.data[key]
-	if !ok {
-		return "", errors.New("not found")
-	}
-	return value, nil
-}
-
-func UpdateEmail(s Storage, email string) {
-	if err := s.Save("email", email); err != nil {
-		fmt.Println("error:", err)
-		return
-	}
-
-	saved, err := s.Load("email")
-	if err != nil {
-		fmt.Println("error:", err)
-		return
-	}
-	fmt.Println("email updated:", saved)
-}
-
-func main() {
-	memory := &MemoryStorage{data: map[string]string{}}
-	archive := &ArchiveStorage{data: map[string]string{"email": "old@example.com"}}
-
-	UpdateEmail(memory, "new@example.com")
-	UpdateEmail(archive, "new@example.com")
+func main(){
+	var rect Resizable = &Square{}
+	rect.SetWidth(5)
+	rect.SetHeight(10)
+	fmt.Println(rect.GetArea()) // gözlənilən 50, əslində 100
 }
